@@ -12,6 +12,9 @@ RUN apk add --no-cache logrotate dcron
 # ログディレクトリを念のため作成
 RUN mkdir -p /var/log/nginx
 
+# www-dataを作成
+RUN adduser -u 33 -G www-data -D www-data
+
 # 証明書と設定ファイルをコピー
 COPY ./nginx/conf/nginx.conf /etc/nginx/nginx.conf
 COPY ./nginx/ssl /etc/nginx/ssl
