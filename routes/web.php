@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Password;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/email/verify/{id}/{hash}', function (Request $request, $id, $hash) {
+Route::get('/web/email/verify/{id}/{hash}', function (Request $request, $id, $hash) {
     // リクエストが正しい署名かチェック
     if (! URL::hasValidSignature($request)) {
         Log::channel('custom')->warning(__FUNCTION__ . ' URLの署名が無効');
@@ -31,14 +31,14 @@ Route::get('/email/verify/{id}/{hash}', function (Request $request, $id, $hash) 
     }
 
     // 認証が完了したので、ログイン画面へリダイレクト
-    return redirect('/email/verified?route=register')->with('status', 'メール認証が完了しました。ログインしてください。');
+    return redirect('/web/email/verified?route=register')->with('status', 'メール認証が完了しました。ログインしてください。');
 })->name('verification.verify');
-Route::get('/email/verified', function () {
+Route::get('/web/email/verified', function () {
     return view('email.verified');
 });
 
 // パスワードリセットリンクの確認ルート
-Route::get('/password/reset/{token}', function (Request $request, $token) {
+Route::get('/web/password/reset/{token}', function (Request $request, $token) {
     if (!URL::hasValidSignature($request)) {
         Log::channel('custom')->warning(__FUNCTION__ . ' URLの署名が無効');
         abort(403, 'URLの署名が無効です。');
@@ -52,6 +52,6 @@ Route::get('/password/reset/{token}', function (Request $request, $token) {
         abort(403, '無効なトークンまたはメールアドレスです。');
     }
 
-    return redirect('/email/verified?route=forgot&token=' . urlencode($token) . '&email=' . urlencode($email))
+    return redirect('/web/email/verified?route=forgot&token=' . urlencode($token) . '&email=' . urlencode($email))
     ->with('status', 'メール認証が完了しました。パスワードを再設定してください。');
 })->name('password.reset');

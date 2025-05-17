@@ -34,9 +34,9 @@ class CustomVerifyEmail extends VerifyEmail
 
     protected function verificationUrl($notifiable)
     {
-        // 一時的に URL のベースを変更する
-        $originalUrl = config('app.url');
-        config(['app.url' => 'http://clipboarder.yoshihamkorori.local']);
+        // // 一時的に URL のベースを変更する
+        // $originalUrl = config('app.url');
+        // config(['app.url' => 'http://clipboarder.yoshihamkorori.local']);
 
         $temporarySignedURL = URL::temporarySignedRoute(
             'verification.verify',
@@ -47,8 +47,8 @@ class CustomVerifyEmail extends VerifyEmail
             ]
         );
 
-        // ここで元に戻す
-        config(['app.url' => $originalUrl]);
+        // // ここで元に戻す
+        // config(['app.url' => $originalUrl]);
 
         return $temporarySignedURL;
     }
