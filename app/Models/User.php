@@ -36,6 +36,7 @@ class User extends Authenticatable implements JWTSubject, MustVerifyEmail
         'name',
         'email',
         'password',
+        'max_cb_count',
         'last_login_at',
     ];
 
