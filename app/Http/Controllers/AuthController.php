@@ -210,7 +210,7 @@ class AuthController extends Controller
 
             // ユーザー情報更新
             $authUser->fill([
-                'password' => null,
+                'password' => '',
                 'email_verified_at' => null,
                 'max_cb_count' => 0,
             ])->save();
