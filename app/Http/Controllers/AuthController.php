@@ -45,7 +45,7 @@ class AuthController extends Controller
                 return response()->json(['errors' => $validator->errors()], 422);
             }
     
-            $user = User::where('email', $request->email)->whereNull('email_verified_at')->first();
+            $user = User::withTrashed()->where('email', $request->email)->first();
     
             // ユーザー作成
             if ($user) {
@@ -53,6 +53,9 @@ class AuthController extends Controller
                 $user->fill([
                     'name' => $request->name,
                     'password' => Hash::make($request->password),
+                    'max_cb_count' => Constants::MAX_CB_COUNT_DEFAULT,
+                    'email_verified_at' => null,
+                    'deleted_at' => null,
                 ])->save();
             } else {
                 // 新規登録
@@ -204,6 +207,13 @@ class AuthController extends Controller
                     $cbItem->forceDelete();  // 物理削除
                 }
             }
+
+            // ユーザー情報更新
+            $authUser->fill([
+                'password' => null,
+                'email_verified_at' => null,
+                'max_cb_count' => 0,
+            ])->save();
     
             // ユーザーの論理削除
             $authUser->delete();

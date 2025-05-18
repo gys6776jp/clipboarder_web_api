@@ -18,7 +18,7 @@ Route::get('/web/email/verify/{id}/{hash}', function (Request $request, $id, $ha
         abort(403, 'URLの署名が無効です。');
     }
 
-    $user = User::findOrFail($id);
+    $user = User::withTrashed()->findOrFail($id);
 
     if (! hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
         Log::channel('custom')->warning(__FUNCTION__ . ' 無効な認証リンク');

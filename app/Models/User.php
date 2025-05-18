@@ -37,7 +37,9 @@ class User extends Authenticatable implements JWTSubject, MustVerifyEmail
         'email',
         'password',
         'max_cb_count',
+        'email_verified_at',
         'last_login_at',
+        'deleted_at',
     ];
 
     protected $dates = ['deleted_at']; // これで削除日時をDate型として扱います
