@@ -11,7 +11,7 @@ Route::post('/register', [AuthController::class, 'register']);
 // Route::get('/email/verify/{id}/{hash}', function ($id, $hash) {
 // })->middleware(['signed'])->name('verification.verify');
 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/forgot-password', [PasswordResetController::class, 'sendResetPasswordEmail']);
 Route::post('/reset-password', [PasswordResetController::class, 'reset']);
 Route::post('/contact', [ContactController::class, 'contact']);
