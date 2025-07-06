@@ -30,6 +30,7 @@ services:
       - app-network
     depends_on:
       - db
+    restart: unless-stopped
 
   # Nginx（Webサーバー）
   nginx:
@@ -52,6 +53,7 @@ services:
       - app-network
     depends_on:
       - app
+    restart: unless-stopped
 
   # MySQLデータベース
   db:
@@ -69,6 +71,7 @@ services:
       # - db_data:/var/lib/mysql
     networks:
       - app-network
+    restart: unless-stopped
 
   # Certbot（SSL証明書の管理）
   certbot:
@@ -80,6 +83,7 @@ services:
     entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
     networks:
       - app-network
+    restart: unless-stopped
 
   # phpMyAdmin（データベース管理）
   phpmyadmin:
@@ -93,6 +97,7 @@ services:
       - app-network
     depends_on:
       - db
+    restart: unless-stopped
 
 networks:
   app-network:
